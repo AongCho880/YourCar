@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
 import { generateAdCopy } from '@/ai/flows/generate-ad-copy';
+import { requireAdmin } from '@/lib/supabaseAdmin';
 
+// POST /api/facebook-generate-post - AI post text for a car (admin only)
 export async function POST(request: Request) {
+  const auth = await requireAdmin(request);
+  if (auth.response) return auth.response;
+
   try {
     const { car } = await request.json();
     if (!car) {

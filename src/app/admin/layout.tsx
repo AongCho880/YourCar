@@ -10,16 +10,22 @@ import { useEffect } from 'react';
 import { Button } from '@/components/ui/button'; 
 import { cn } from '@/lib/utils'; 
 
+// Login, password reset request, and the page the reset email links to
+const PUBLIC_ADMIN_PATHS = ['/admin', '/admin/forgot-password', '/admin/update-password'];
+
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
+  // Pages that must work without a session
+  const isPublicAdminPage = PUBLIC_ADMIN_PATHS.includes(pathname);
+
   useEffect(() => {
-    if (!authLoading && !user && pathname !== '/admin' && pathname !== '/admin/forgot-password') { // Allow forgot-password
+    if (!authLoading && !user && !isPublicAdminPage) {
       router.replace('/admin');
     }
-  }, [user, authLoading, router, pathname]);
+  }, [user, authLoading, router, isPublicAdminPage]);
 
   if (authLoading) {
     return (
@@ -30,8 +36,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  // Allow access to /admin (login) and /admin/forgot-password even if not logged in
-  if (!user && pathname !== '/admin' && pathname !== '/admin/forgot-password') {
+  if (!user && !isPublicAdminPage) {
     return (
         <div className="flex items-center justify-center min-h-screen">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -40,7 +45,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     );
   }
   
-  if (!user && (pathname === '/admin' || pathname === '/admin/forgot-password')) {
+  if (!user && isPublicAdminPage) {
      return <div className="flex-grow container mx-auto p-4 md:p-8 flex items-center justify-center">{children}</div>;
   }
 

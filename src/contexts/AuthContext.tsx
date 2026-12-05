@@ -5,7 +5,6 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { useToast } from '@/hooks/use-toast';
-import { sendLoginNotification } from '@/ai/flows/send-login-notification-flow';
 import type { User } from '@supabase/supabase-js';
 
 interface AuthContextType {
@@ -79,29 +78,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       toast({ variant: "destructive", title: "Login Failed", description: error.message });
       setLoading(false);
       return false;
-    }
-
-    if (data.user) {
-      try {
-        const loginTimestamp = new Date().toISOString();
-        sendLoginNotification({
-          adminEmail: data.user.email!,
-          loginTimestamp: loginTimestamp,
-        }).then(notificationContent => {
-          console.log('Login Notification Email Content Generated:');
-          console.log(`Intended Recipient: ${data.user.email}`);
-          console.log(`Subject: ${notificationContent.emailSubject}`);
-          console.log(`Body: ${notificationContent.emailBody}`);
-          console.warn(
-            `[Action Required] An email notification for this login should be sent. ` +
-            `Integrate an email sending service to dispatch this email using the content above.`
-          );
-        }).catch(notificationError => {
-          console.error('Failed to generate login notification content in background:', notificationError);
-        });
-      } catch (e) {
-        console.error('Error initiating login notification generation:', e);
-      }
     }
 
     setLoading(false);

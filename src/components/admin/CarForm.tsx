@@ -16,7 +16,7 @@ import { CAR_MAKES, CAR_CONDITIONS, MAX_IMAGE_UPLOADS } from "@/lib/constants";
 import { useCars } from "@/contexts/CarContext";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
-import { generateAdCopy } from "@/ai/flows/generate-ad-copy";
+import { authFetch } from "@/lib/authFetch";
 import type { GenerateAdCopyInput } from "@/ai/flows/generate-ad-copy";
 import { useState, useEffect, useRef } from "react";
 import { PlusCircle, Trash2, Sparkles, Loader2, FileImage, UploadCloud, PackageCheck, PackageX } from "lucide-react";
@@ -270,14 +270,13 @@ export default function CarForm({ initialData, isEditMode = false }: CarFormProp
     if (data.make === ADD_NEW_MAKE_VALUE && data.customMakeName) {
       setIsAddingBrand(true);
       try {
-        const response = await fetch('/api/brands', {
+        const response = await authFetch('/api/brands', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: data.customMakeName.trim() })
         });
         if (!response.ok) throw new Error('Failed to add new brand');
         const newBrand = await response.json();
-        setBrands(prev => [...prev, newBrand]);
+        setBrands(prev => prev.some(b => b.id === newBrand.id) ? prev : [...prev, newBrand]);
         actualMake = newBrand.name;
         form.setValue('make', newBrand.name);
       } catch (e) {
@@ -357,7 +356,12 @@ export default function CarForm({ initialData, isEditMode = false }: CarFormProp
     };
 
     try {
-      const result = await generateAdCopy(adCopyInput);
+      const response = await authFetch('/api/ai/ad-copy', {
+        method: 'POST',
+        body: JSON.stringify(adCopyInput),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Failed to generate ad copy.');
       if (result.adCopy) {
         form.setValue("description", result.adCopy, { shouldValidate: true });
         toast({

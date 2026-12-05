@@ -38,6 +38,7 @@ export default function AdminComplaintsPage() {
         ...complaint,
         id: complaint.id.toString(), // Ensure id is string for React keys
         submittedAt: complaint.submitted_at, // Use the database column name
+        isResolved: complaint.is_resolved ?? false,
       })) as Complaint[];
       setComplaints(complaintsList);
     } catch (error) {

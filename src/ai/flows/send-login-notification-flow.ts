@@ -1,4 +1,5 @@
-'use server';
+// Server-side only. Not exposed as a Server Action (it was callable by anyone and used Gemini quota).
+// Wire it to an email service from a protected server route when email sending is added.
 /**
  * @fileOverview A Genkit flow to generate content for a login notification email.
  *

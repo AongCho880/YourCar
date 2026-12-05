@@ -10,7 +10,7 @@ CREATE TABLE cars (
     features TEXT[],
     description TEXT,
     images TEXT[],
-    isSold BOOLEAN DEFAULT false,
+    "isSold" BOOLEAN DEFAULT false, -- quoted: the app uses camelCase (unquoted would become issold)
     created_at TIMESTAMPTZ DEFAULT now()
 );
 

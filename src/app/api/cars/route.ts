@@ -1,13 +1,8 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { supabaseAdmin, requireAdmin } from '@/lib/supabaseAdmin';
 
 import type { Car } from '@/types';
 
-// Initialize Supabase Admin Client
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-);
 
 // GET /api/cars - Fetch all cars
 export async function GET() {
@@ -42,8 +37,11 @@ export async function GET() {
   }
 }
 
-// POST /api/cars - Create a new car
+// POST /api/cars - Create a new car (admin only)
 export async function POST(request: Request) {
+  const auth = await requireAdmin(request);
+  if (auth.response) return auth.response;
+
   try {
 
     const carData = await request.json() as Omit<Car, 'id' | 'createdAt' | 'updatedAt'>;
