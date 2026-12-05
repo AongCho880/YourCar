@@ -5,7 +5,7 @@ import type { Car as CarType } from '@/types';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { Fuel, Gauge, ExternalLink, GitCommitHorizontal } from 'lucide-react';
+import { CalendarDays, Gauge, ExternalLink, ShieldCheck } from 'lucide-react';
 
 interface CarCardProps {
   car: CarType;
@@ -58,9 +58,9 @@ export default function CarCard({ car }: CarCardProps) {
         <div className="space-y-2 my-3 text-sm text-muted-foreground">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <Fuel className="w-5 h-5 mr-2 text-primary" />
+              <CalendarDays className="w-5 h-5 mr-2 text-primary" />
             </div>
-            <span>Petrol</span> {/* Placeholder: CarType doesn't have fuel_type */}
+            <span>{car.year}</span>
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center">
@@ -70,9 +70,9 @@ export default function CarCard({ car }: CarCardProps) {
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <GitCommitHorizontal className="w-5 h-5 mr-2 text-primary" />
+              <ShieldCheck className="w-5 h-5 mr-2 text-primary" />
             </div>
-            <span>Manual</span> {/* Placeholder: CarType doesn't have transmission_type */}
+            <span>{car.condition}</span>
           </div>
         </div>
 

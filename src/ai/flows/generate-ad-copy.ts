@@ -1,5 +1,4 @@
-// use server'
-'use server';
+// Server-side only: called from /api/ai/ad-copy and /api/facebook-generate-post (admin-protected routes).
 /**
  * @fileOverview AI-powered ad copy generation for car listings.
  *

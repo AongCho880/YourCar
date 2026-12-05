@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/supabaseAdmin';
 
 const PAGE_ACCESS_TOKEN = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
 const PAGE_ID = process.env.FACEBOOK_PAGE_ID;
@@ -17,6 +18,9 @@ async function uploadPhotoToFacebook(imageUrl: string) {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdmin(request);
+  if (auth.response) return auth.response;
+
   try {
     if (!PAGE_ACCESS_TOKEN || !PAGE_ID) {
       return NextResponse.json({ error: 'Facebook Page credentials not set.' }, { status: 500 });

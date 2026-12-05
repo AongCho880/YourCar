@@ -13,7 +13,7 @@ export default function EditCarPage() {
   const { getCarById, loading } = useCars();
   
   const carId = Array.isArray(id) ? id[0] : id;
-  const car = getCarById(carId);
+  const car = carId ? getCarById(carId) : undefined;
 
   if (loading) {
     return (

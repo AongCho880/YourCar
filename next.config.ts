@@ -3,9 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   productionBrowserSourceMaps: false, // Disable source maps for production
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // ESLint is not configured in this project yet; TypeScript errors now fail the build.
   eslint: {
     ignoreDuringBuilds: true,
   },

@@ -3,7 +3,8 @@
 
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, MessageSquare, Phone, TrendingUp, BarChart3 as BarChart3Icon } from 'lucide-react'; // Renamed to avoid conflict
+import { Users, MessageSquare, Phone, TrendingUp, Info, BarChart3 as BarChart3Icon } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'; // Renamed to avoid conflict
 import { useState, useEffect } from 'react';
 
 // Mock data - in a real app, this would come from a backend/analytics service
@@ -70,6 +71,14 @@ export default function AdminStatisticsPage() {
           Site & Engagement Statistics
         </h1>
       </div>
+
+      <Alert>
+        <Info className="h-4 w-4" />
+        <AlertTitle>Sample data</AlertTitle>
+        <AlertDescription>
+          These numbers are placeholders that show the layout. Analytics tracking is not connected yet.
+        </AlertDescription>
+      </Alert>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card className="shadow-lg">

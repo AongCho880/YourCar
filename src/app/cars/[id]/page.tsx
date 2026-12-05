@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { authFetch } from '@/lib/authFetch';
 
 export default function CarDetailPage() {
   const params = useParams();
@@ -72,9 +73,8 @@ export default function CarDetailPage() {
         features: (car.features || []).map(f => typeof f === 'string' ? f : f.value).filter(Boolean),
         price: car.price,
       };
-      const response = await fetch('/api/facebook-generate-post', {
+      const response = await authFetch('/api/facebook-generate-post', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ car: aiCar }),
       });
       const data = await response.json();

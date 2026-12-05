@@ -54,9 +54,6 @@ export default function TestimonialCard({ review }: TestimonialCardProps) {
             {review.occupation && (
               <p className="text-xs text-muted-foreground">{review.occupation}</p>
             )}
-            {review.email && (
-              <p className="text-xs text-muted-foreground break-all">{review.email}</p>
-            )}
             {review.carMake && review.carModel && (
               <p className="text-xs text-muted-foreground">Reviewed: {review.carMake} {review.carModel}</p>
             )}

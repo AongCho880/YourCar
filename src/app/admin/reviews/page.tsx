@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
 import { Star, MessageSquare, CheckSquare, Loader2, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { authFetch } from '@/lib/authFetch';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,7 +38,7 @@ export default function AdminReviewsPage() {
   const fetchReviews = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/reviews?all=true');
+      const response = await authFetch('/api/reviews?all=true');
       if (!response.ok) throw new Error('Failed to fetch reviews');
       const data = await response.json();
       const mappedData = data.map((r: any) => ({
@@ -94,9 +95,8 @@ export default function AdminReviewsPage() {
     try {
       const updatedReview = { ...review, isTestimonial: !review.isTestimonial };
 
-      const response = await fetch('/api/reviews', {
+      const response = await authFetch('/api/reviews', {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: review.id, is_testimonial: updatedReview.isTestimonial }),
       });
       if (!response.ok) throw new Error('Failed to update review');
@@ -111,9 +111,8 @@ export default function AdminReviewsPage() {
     if (!reviewToDelete) return;
 
     try {
-      const response = await fetch('/api/reviews', {
+      const response = await authFetch('/api/reviews', {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: reviewToDelete.id }),
       });
 
