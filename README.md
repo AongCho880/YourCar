@@ -11,7 +11,7 @@ A full-stack car marketplace built with **Next.js 15**, **Supabase** and **Googl
 ### For buyers
 - **Browse and filter** cars by make, condition, price range and free-text search, in a **grid or list** view with pagination.
 - **Car detail pages** with an image carousel and a full-screen gallery, specs, features and description.
-- **One-tap contact** on WhatsApp or Messenger. The message is pre-filled with the car's details and a link to the listing.
+- **One-tap contact:** the WhatsApp message is pre-filled with the car's details and a link to the listing, and Messenger opens a chat with the seller.
 - **Reviews and complaints:** submit star-rated reviews or complaints through simple forms. Selected reviews appear as **testimonials** on the homepage.
 - **Responsive** layout, from phone to desktop.
 
